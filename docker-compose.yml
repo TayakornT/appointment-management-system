@@ -1,0 +1,23 @@
+name: appointment-management-system
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      # Only this computer can connect to the database
+      - "127.0.0.1:${DB_PORT}:5432"
+    volumes:
+      # The records are kept here when the container stops
+      - salon_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+volumes:
+  salon_data:

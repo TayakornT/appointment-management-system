@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+demo_accounts.txt
+test_results.txt
+.DS_Store
+integration_results.txt
+workflow_results.txt
+workflow_screenshots/
+quality_results.txt
+all_results.txt
+deployment_results.txt
+deployment_url.txt
