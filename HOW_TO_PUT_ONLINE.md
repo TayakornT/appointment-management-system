@@ -39,7 +39,7 @@ This text contains a password. Do not show it to anybody. You paste it in Part 3
 
 5. Click **Deploy Blueprint**.
 6. Wait a few minutes, until it says **Live**.
-7. Copy the address at the top. **This is your application URL.**
+7. Copy the address at the top. **This is your application URL.** It is https://salon-chaba.onrender.com
 
 ## Part 4: Check that it works
 

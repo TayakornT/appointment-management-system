@@ -2,6 +2,10 @@
 
 Project 3: a web application for a small salon. Customers book free times, staff follow their schedule, and administrators manage services and see reports.
 
+**Public address:** https://salon-chaba.onrender.com
+
+All parts of the submission are in `final_submission`.
+
 ## Start
 
 Double-click `start_app.command` on a Mac with Docker Desktop and Node.js 20.19, 22.13, 24 or later. It opens http://127.0.0.1:4002. The demo accounts are in `demo_accounts.txt`.

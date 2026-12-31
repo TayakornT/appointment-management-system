@@ -2,7 +2,9 @@
 
 **Phase 6: Deployment**
 
-**Application URL:** *write your address here after step 3*
+**Application URL:** https://salon-chaba.onrender.com
+
+The site was live on 31 December 2026.
 
 | Task | Section |
 |---|---|

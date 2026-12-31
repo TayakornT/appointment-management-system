@@ -1,0 +1,34 @@
+(node:95373) ExperimentalWarning: CommonJS module /Users/tayakorntaekratok/pythonwork/appointment-management-system/backend/node_modules/get-intrinsic/index.js is loading ES Module /Users/tayakorntaekratok/pythonwork/appointment-management-system/backend/node_modules/async-function/require.mjs using require().
+Support for loading ES Module in require() is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Accounts: register, log in, profile, password and log out (6927.198167ms)
+✔ Permissions: every address refuses the roles that may not use it (144.47775ms)
+✔ CRUD: customers, with search and pages (15.486375ms)
+✔ CRUD: services and categories (28.244583ms)
+✔ CRUD: staff members, and the role works at once (1889.169208ms)
+✔ Booking: a customer books a free time, and the time is used (27.151667ms)
+✔ Booking: rules for time, service and staff (28.142125ms)
+✔ Booking: ten customers at the same moment, and only one gets the time (33.02925ms)
+✔ Booking: any available staff member (14.622208ms)
+✔ Moving: to a free time, and a confirmed appointment must be confirmed again (25.041542ms)
+✔ Status: each role changes only what the rules allow, and the history remembers it (37.812375ms)
+✔ Lists: own appointments only, search, filters and pages (31.87025ms)
+✔ Scheduling: working hours, time off and the schedule (42.324375ms)
+✔ BR-08: records with appointments are kept, and people with upcoming ones stay active (17.974167ms)
+✔ Reports: the numbers match, staff see their own, and the CSV opens in a spreadsheet (8.64125ms)
+✔ Errors: clear answers without technical details (6.47275ms)
+✔ Free times: the example in the design document (0.721167ms)
+✔ Free times: lunch breaks, full days, days off and limits (0.132792ms)
+✔ BR-05: customers book from 2 hours to 60 days ahead (0.07675ms)
+✔ BR-06: customers move and cancel until 24 hours before the start (0.199083ms)
+✔ Status changes: every allowed change, and nothing else (0.188667ms)
+✔ BR-09: dates and times are in Thailand time (1.168042ms)
+✔ Pages and CSV (0.277625ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9513.183459

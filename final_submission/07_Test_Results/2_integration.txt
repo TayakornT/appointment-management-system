@@ -1,0 +1,133 @@
+INTEGRATION TESTS, 31/12/2026, 19:20:35
+
+1. Connected modules
+
+  PASS  MOD-01  Services and Booking: a new service can be booked at once, with its own price and length
+        Expected: 201, 990, 14:00 to 15:30
+        Actual:   201, 990, 14:00 to 15:30
+  PASS  MOD-02  Services and Booking: a hidden service can no longer be booked
+        Expected: 200, 400
+        Actual:   200, 400
+  PASS  MOD-03  Staff and Booking: a person who no longer does a service is no longer offered
+        Expected: offered, not offered
+        Actual:   offered, not offered
+  PASS  MOD-04  Scheduling and Booking: time off removes free times, and deleting it brings them back
+        Expected: free, not free, free
+        Actual:   free, not free, free
+  PASS  MOD-05  Booking and Scheduling: a booking appears in the schedule of the right staff member only
+        Expected: 1, 0
+        Actual:   1, 0
+  PASS  MOD-06  Booking status and Scheduling: a cancelled time is free for others
+        Expected: not free, 200, free
+        Actual:   not free, 200, free
+  PASS  MOD-07  Booking status and Reports: completing an appointment adds its price to the dashboard
+        Expected: confirmed 1, value 0, completed 1, value 350
+        Actual:   confirmed 1, value 0, completed 1, value 350
+  PASS  MOD-08  Customers and Accounts: a phone customer is connected to the account made later
+        Expected: 200, 1, 404, 409
+        Actual:   200, 1, 404, 409
+  PASS  MOD-09  Customers and Booking: the list shows only the appointments of the chosen customer
+        Expected: 1, Dan 19622993
+        Actual:   1, Dan 19622993
+
+2. Authentication
+
+  PASS  AUTH-01  Registration creates an account, a customer record and a login
+        Expected: 201, customer, 1, 200
+        Actual:   201, customer, 1, 200
+  PASS  AUTH-02  A refused registration leaves nothing behind in any table
+        Expected: 409, 0
+        Actual:   409, 0
+  PASS  AUTH-03  Login: right password, wrong password, unknown email
+        Expected: 200, 401, 401
+        Actual:   200, 401, 401
+  PASS  AUTH-04  Six wrong passwords in a row: the sixth must wait
+        Expected: 401, 401, 401, 401, 401, 429
+        Actual:   401, 401, 401, 401, 401, 429
+  PASS  AUTH-05  After logging out, the old login no longer works
+        Expected: 200, 204, 401
+        Actual:   200, 204, 401
+  PASS  AUTH-06  An expired login no longer works
+        Expected: 200, 401
+        Actual:   200, 401
+  PASS  AUTH-07  A new password ends the logins on other devices, but not this one
+        Expected: 204, 200, 401
+        Actual:   204, 200, 401
+  PASS  AUTH-08  A customer who is made not active is logged out and cannot log in
+        Expected: 200, 401, 403
+        Actual:   200, 401, 403
+
+3. Authorization
+
+  PASS  ROLE-01  See the services
+        Expected: visitor 200, customer 200, staff 200, administrator 200
+        Actual:   visitor 200, customer 200, staff 200, administrator 200
+  PASS  ROLE-02  See the customers
+        Expected: visitor 401, customer 403, staff 403, administrator 200
+        Actual:   visitor 401, customer 403, staff 403, administrator 200
+  PASS  ROLE-03  See the schedule
+        Expected: visitor 401, customer 403, staff 200, administrator 200
+        Actual:   visitor 401, customer 403, staff 200, administrator 200
+  PASS  ROLE-04  See free times
+        Expected: visitor 401, customer 200, staff 403, administrator 200
+        Actual:   visitor 401, customer 200, staff 403, administrator 200
+  PASS  ROLE-05  Add a category (an empty form, so nothing is saved)
+        Expected: visitor 401, customer 403, staff 403, administrator 400
+        Actual:   visitor 401, customer 403, staff 403, administrator 400
+  PASS  ROLE-06  Download the report
+        Expected: visitor 401, customer 403, staff 403, administrator 200
+        Actual:   visitor 401, customer 403, staff 403, administrator 200
+  PASS  ROLE-07  Open an appointment of the customer Cat with Ann: only the people it belongs to
+        Expected: Cat 200, Dan 404, Ann 200, Bob 404, administrator 200
+        Actual:   Cat 200, Dan 404, Ann 200, Bob 404, administrator 200
+  PASS  ROLE-08  A customer sends the ID of another customer with a booking: it is ignored
+        Expected: 201, own record
+        Actual:   201, own record
+  PASS  ROLE-09  Somebody registers and asks for the administrator role: it is ignored
+        Expected: 201, customer
+        Actual:   201, customer
+  PASS  ROLE-10  An administrator becomes staff: the old rights stop with the next request
+        Expected: 200, 200, 403
+        Actual:   200, 200, 403
+
+4. Database operations
+
+  PASS  DB-01  Create: a booking is saved with the right customer, staff member, service, price and time
+        Expected: Cat, Ann, Haircut, 350.00, 2027-01-07 14:00, pending
+        Actual:   Cat, Ann, Haircut, 350.00, 2027-01-07 14:00, pending
+  PASS  DB-02  Update: a move changes the time in the database, and the old time is in the history
+        Expected: 2027-01-07 16:00, Moved from 2027-01-07 14:00 with Ann
+        Actual:   2027-01-07 16:00, Moved from 2027-01-07 14:00 with Ann
+  PASS  DB-03  Every status change is one row in the history, with the person and the reason
+        Expected: pending by Cat, confirmed by Ann, cancelled by Cat: Ill
+        Actual:   pending by Cat, confirmed by Ann, cancelled by Cat: Ill
+  PASS  DB-04  Delete: an appointment and its history disappear together
+        Expected: 204, 0, 0
+        Actual:   204, 0, 0
+  PASS  DB-05  Two bookings for one time: the database keeps only one
+        Expected: 201, 409, 1
+        Actual:   201, 409, 1
+  PASS  DB-06  An error in the middle of a change undoes all of it, for an error in the SQL and an error in the application
+        Expected: 400, 0, 0
+        Actual:   400, 0, 0
+  PASS  DB-07  A staff member with appointments cannot be deleted
+        Expected: 409, 1
+        Actual:   409, 1
+  PASS  DB-08  Passwords: only hashes are stored
+        Expected: scrypt, 0
+        Actual:   scrypt, 0
+  PASS  DB-09  The whole database: no overlapping appointments, and every appointment has a history that ends with its status
+        Expected: 0, 0
+        Actual:   0, 0
+  PASS  DB-10  The backend cannot delete tables
+        Expected: permission denied
+        Actual:   permission denied
+
+SUMMARY
+
+1. Connected modules           9 of 9 passed
+2. Authentication              8 of 8 passed
+3. Authorization              10 of 10 passed
+4. Database operations        10 of 10 passed
+
+37 of 37 test cases passed.

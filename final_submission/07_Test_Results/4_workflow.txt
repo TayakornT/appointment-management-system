@@ -1,0 +1,59 @@
+
+FLOW-1  The administrator prepares a new staff member and a new service
+  PASS  The administrator logs in and sees the dashboard
+  PASS  Adds a category
+  PASS  Adds a staff member with a first password
+  PASS  Sets working hours for every day
+  PASS  Adds a service that this person can do
+  PASS  A visitor sees the new service without logging in
+
+FLOW-2  A customer registers and books
+  PASS  An empty form is refused, with a message for each field
+  PASS  The customer registers and is logged in
+  PASS  Chooses the service, a day and a free time
+  PASS  Books, and gets a booking number and the status Pending
+
+FLOW-3  The staff member confirms the booking
+  PASS  The new staff member logs in with the first password
+  PASS  Finds the booking in the schedule
+  PASS  Confirms it
+  PASS  The customer sees the status Confirmed
+
+FLOW-4  The customer moves the appointment
+  PASS  Opens the window with free times. The old time is still offered
+  PASS  Chooses a later time
+  PASS  The appointment is Pending again, at the new time
+  PASS  The staff member sees the new time
+
+FLOW-5  The customer cancels, and the time is free again
+  PASS  The time is not offered while it is booked
+  PASS  The customer cancels with a reason
+  PASS  The same time is offered again
+  PASS  The administrator finds the reason in the history
+
+FLOW-6  A customer books by phone, and creates an account later
+  PASS  The administrator adds the caller and books
+  PASS  The caller creates an account. It is still empty
+  PASS  The administrator connects the two records
+  PASS  The caller now sees the appointment online
+
+FLOW-7  Everybody reaches only their own pages
+  PASS  A customer who types the address of the customer list is refused
+  PASS  The backend refuses the customer too, without the page
+  PASS  A staff member has no menu for customers or services
+  PASS  After logging out, a protected page asks for a login
+  PASS  A wrong password is refused
+
+FLOW-8  The service is hidden and the staff member leaves
+  PASS  The administrator hides the service, and visitors no longer see it
+  PASS  The staff member cannot be made not active while appointments are coming
+  PASS  After the appointment is deleted, it works
+  PASS  The login of the staff member ends at once
+
+FLOW-9  Half-typed dates and long searches do not break a page
+  PASS  Schedule: the date field stays and a complete date works
+  PASS  Dashboard: the page stays
+  PASS  Customers: a very long search keeps the search field
+
+The test data was deleted.
+9 of 9 workflows passed.

@@ -1,0 +1,194 @@
+TESTS OF PHASE 5, 31/12/2026, 19:20:58
+
+1. Application functions
+
+  PASS  FUNC-01  Free times: a 45-minute service between two appointments with exactly 45 and with 30 free minutes
+        Expected: 11:00, 
+        Actual:   11:00, 
+  PASS  FUNC-02  Free times: an appointment can end exactly when the working day ends, but not later
+        Expected: 18:15, 18:00
+        Actual:   18:15, 18:00
+  PASS  FUNC-03  Booking window: customers from 2 hours to 60 days ahead, administrators from now to 365 days
+        Expected: 2, 1440, 0, 8760
+        Actual:   2, 1440, 0, 8760
+  PASS  FUNC-04  A customer cancels exactly 24 hours before the start, and one minute later
+        Expected: allowed, refused
+        Actual:   allowed, refused
+  PASS  FUNC-05  Staff mark an appointment as completed one minute before the start, and exactly at the start
+        Expected: refused, allowed
+        Actual:   refused, allowed
+  PASS  FUNC-06  A finished appointment can never change again: 3 final states, 5 actions, 3 roles
+        Expected: 45 of 45 refused
+        Actual:   45 of 45 refused
+  PASS  FUNC-07  Dates: the last evening of the year in Thailand, a leap day, and the start of a year
+        Expected: 2026-12-31, 2028-02-29, 2027-01-01
+        Actual:   2026-12-31, 2028-02-29, 2027-01-01
+  PASS  FUNC-08  Passwords: 9 characters, 10 characters, a common one, and one with the own name
+        Expected: refused, accepted, refused, refused
+        Actual:   refused, accepted, refused, refused
+  PASS  FUNC-09  CSV: a customer name that starts like a formula stays text in a spreadsheet
+        Expected: '=1+1
+        Actual:   '=1+1
+
+2. API endpoints
+
+  PASS  API-01  /health
+        Expected: 200, ok, ok
+        Actual:   200, ok, ok
+  PASS  API-02  /auth/register, /auth/login, /me and /auth/logout
+        Expected: 201, 200, Api, 200, 204
+        Actual:   201, 200, Api, 200, 204
+  PASS  API-03  /customers: create, list, open, change, delete, open again
+        Expected: 201, 200, 200, 200, changed, 204, 404
+        Actual:   201, 200, 200, 200, changed, 204, 404
+  PASS  API-04  /services: the same six steps
+        Expected: 201, 200, 200, 200, changed, 204, 404
+        Actual:   201, 200, 200, 200, changed, 204, 404
+  PASS  API-05  /categories: the same six steps
+        Expected: 201, 200, 200, 200, changed, 204, 404
+        Actual:   201, 200, 200, 200, changed, 204, 404
+  PASS  API-06  /staff: the same six steps
+        Expected: 201, 200, 200, 200, changed, 204, 404
+        Actual:   201, 200, 200, 200, changed, 204, 404
+  PASS  API-07  /staff/:id/working-hours and /staff/:id/time-off
+        Expected: 200, 200, 201, 1, 204
+        Actual:   200, 200, 201, 1, 204
+  PASS  API-08  /free-times, /appointments and /schedule
+        Expected: 200, 201, 200, 200, 200, 15:00, confirmed, 204
+        Actual:   200, 201, 200, 200, 200, 15:00, confirmed, 204
+  PASS  API-09  /customers/:id/connect and /reports
+        Expected: 200, 200, 200, text/csv; charset=utf-8
+        Actual:   200, 200, 200, text/csv; charset=utf-8
+  PASS  API-10  Every address of the backend was called with success above. Addresses without a test:
+        Expected: none
+        Actual:   none
+  PASS  API-11  Wrong requests: broken JSON, too large, ID as text, unknown ID, unknown address, no login
+        Expected: 400, 413, 400, 404, 404, 401
+        Actual:   400, 413, 400, 404, 404, 401
+
+3. Fixed bugs
+
+  PASS  BUG-01  A hidden zero character in a search stopped the request with error 500
+        Expected: 200, 200, 200, 200
+        Actual:   200, 200, 200, 200
+  PASS  BUG-02  A specially shaped value in a form stopped the request with error 500
+        Expected: 400, 400, 400
+        Actual:   400, 400, 400
+  PASS  BUG-03  A name of invisible characters was accepted, so the customer could not be seen in the list
+        Expected: refused, accepted
+        Actual:   refused, accepted
+  PASS  BUG-04  A customer could book two appointments at the same time with different staff members
+        Expected: 201, 409, You already have an appointment at this time. Choose another time., 201
+        Actual:   201, 409, You already have an appointment at this time. Choose another time., 201
+  PASS  BUG-05  Two bookings of one customer at the same moment: only one is kept
+        Expected: 201, 409, 1
+        Actual:   201, 409, 1
+  PASS  BUG-06  One customer could fill the whole calendar. Now 5 upcoming appointments are possible online
+        Expected: 201, 201, 201, 201, 201, 409
+        Actual:   201, 201, 201, 201, 201, 409
+  PASS  BUG-07  A booking used the new price, although the page still showed the old one
+        Expected: 409, The price is now 500 baht. Check it and book again., 201
+        Actual:   409, The price is now 500 baht. Check it and book again., 201
+  PASS  BUG-08  A customer who was made not active could keep a booking made at the same moment. Wrong results in 10 tries:
+        Expected: 0
+        Actual:   0
+  PASS  BUG-09  Time off in the past was saved, but never shown
+        Expected: 400, This time has already passed
+        Actual:   400, This time has already passed
+  PASS  BUG-10  Moving an appointment to the time it already has removed the confirmation
+        Expected: 409, confirmed
+        Actual:   409, confirmed
+
+4. Security controls
+
+  PASS  SEC-01  SQL injection in the login, a search and an ID
+        Expected: 401, 0, 400, tables are still there
+        Actual:   401, 0, 400, tables are still there
+  PASS  SEC-02  Cross-site scripting: a script in a name comes back as JSON text, and the page policy allows only own scripts
+        Expected: <script>alert(1)</script>, application/json, default-src 'self'
+        Actual:   <script>alert(1)</script>, application/json, default-src 'self'
+  PASS  SEC-03  Another website sends a change with the login of the administrator
+        Expected: 403, This request came from another website
+        Actual:   403, This request came from another website
+  PASS  SEC-04  The page cannot be shown inside another website
+        Expected: DENY, true
+        Actual:   DENY, true
+  PASS  SEC-05  The login cookie: not readable by scripts, not sent by other websites
+        Expected: HttpOnly, SameSite=Strict
+        Actual:   HttpOnly, SameSite=Strict
+  PASS  SEC-06  A stolen copy of the database does not contain usable logins or passwords
+        Expected: 0, 0
+        Actual:   0, 0
+  PASS  SEC-07  A changed login cookie
+        Expected: 401
+        Actual:   401
+  PASS  SEC-08  A customer opens, moves and cancels the appointment of somebody else
+        Expected: 404, 404, 404, pending
+        Actual:   404, 404, 404, pending
+  PASS  SEC-09  Extra fields in a request (role, status, customer) are ignored
+        Expected: customer, pending, own
+        Actual:   customer, pending, own
+  PASS  SEC-10  Guessing: the sixth wrong password must wait, and an unknown email gets the same message
+        Expected: 429, The email or password is wrong, The email or password is wrong
+        Actual:   429, The email or password is wrong, The email or password is wrong
+  PASS  SEC-11  Overload: one address sends 5 logins with a limit of 3
+        Expected: ok, ok, ok, 429, 429
+        Actual:   ok, ok, ok, 429, 429
+  PASS  SEC-12  The database account of the backend has no special rights
+        Expected: false, false, false
+        Actual:   false, false, false
+  PASS  SEC-13  Files with passwords and source code cannot be opened in the browser
+        Expected: 404, 404, 404, 404
+        Actual:   404, 404, 404, 404
+  PASS  SEC-14  Passwords and keys in the finished pages
+        Expected: none
+        Actual:   none
+  PASS  SEC-15  Private answers are not kept by the browser
+        Expected: no-store
+        Actual:   no-store
+
+5. Data integrity
+
+  PASS  DATA-01  Overlapping appointments of one staff member
+        Expected: 0
+        Actual:   0
+  PASS  DATA-02  Appointments without a customer, staff member or service
+        Expected: 0
+        Actual:   0
+  PASS  DATA-03  Accounts without exactly one matching record in customers or staff
+        Expected: 0
+        Actual:   0
+  PASS  DATA-04  Appointments with a status that differs from the end of their history
+        Expected: 0
+        Actual:   0
+  PASS  DATA-05  History rows that do not continue from the row before
+        Expected: 0
+        Actual:   0
+  PASS  DATA-06  Appointments that do not start on a quarter of an hour, or with a length that is not a multiple of 15 minutes
+        Expected: 0
+        Actual:   0
+  PASS  DATA-07  People who are not active, but have upcoming appointments
+        Expected: 0
+        Actual:   0
+  PASS  DATA-08  Active administrators: at least one
+        Expected: yes
+        Actual:   yes
+  PASS  DATA-09  The dashboard and the CSV show the same numbers as the database
+        Expected: same
+        Actual:   same
+  PASS  DATA-10  The database itself refuses wrong data, without the help of the backend
+        Expected: 6 of 6 refused
+        Actual:   6 of 6 refused
+  PASS  DATA-11  Stress: 8 people book, move and cancel 160 times at the same moment. Overlaps, wrong histories, server errors:
+        Expected: 0, 0, 0
+        Actual:   0, 0, 0
+
+SUMMARY
+
+1. Application functions       9 of 9 passed
+2. API endpoints              11 of 11 passed
+3. Fixed bugs                 10 of 10 passed
+4. Security controls          15 of 15 passed
+5. Data integrity             11 of 11 passed
+
+56 of 56 test cases passed.
